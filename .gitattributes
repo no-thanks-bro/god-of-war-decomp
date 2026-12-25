@@ -1,0 +1,32 @@
+# Files are used inside Linux containers: keep LF everywhere.
+* text=auto eol=lf
+
+# Shell scripts must be LF or bash in the container chokes on \r.
+*.sh   text eol=lf
+*.py   text eol=lf
+*.s    text eol=lf
+*.inc  text eol=lf
+*.ld   text eol=lf
+*.yaml text eol=lf
+*.yml  text eol=lf
+Dockerfile text eol=lf
+
+# PowerShell is fine with LF too (and Windows PowerShell 5.1 reads LF files).
+*.ps1  text eol=lf
+
+# Binary files
+*.iso  binary
+*.bin  binary
+*.elf  binary
+*.o    binary
+*.png  binary
+*.zip  binary
+*.gz   binary
+*.xz   binary
+*.exe  binary
+*.dll  binary
+
+# Files that only get lines added: a merge keeps those of both sides.
+process/leads/*.md merge=union
+process/idioms.md merge=union
+config/symbols.csv     merge=union

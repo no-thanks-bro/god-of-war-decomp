@@ -1,0 +1,3 @@
+unit,.text,.data,.rodata,.bss
+crt0,0x100000,,,
+piece1,,0x29bc00,0x2b1300,0x2c7080

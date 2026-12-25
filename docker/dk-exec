@@ -1,0 +1,18 @@
+#!/bin/bash
+# dk-exec: decode "b64:<base64>" arguments and exec them.
+# For callers whose own quoting would mangle quotes, spaces or empty strings. Plain arguments pass through.
+set -euo pipefail
+args=()
+for a in "$@"; do
+    if [[ "$a" == b64:* ]]; then
+        d="$(printf '%s' "${a#b64:}" | base64 -d; printf x)"   # 'x' keeps trailing newlines
+        args+=("${d%x}")
+    else
+        args+=("$a")
+    fi
+done
+if [[ ${#args[@]} -eq 0 ]]; then
+    echo "dk-exec: no command" >&2
+    exit 2
+fi
+exec "${args[@]}"

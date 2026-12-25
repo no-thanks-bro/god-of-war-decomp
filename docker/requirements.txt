@@ -1,0 +1,31 @@
+# Python packages for the decomp toolchain image (installed into /opt/venv).
+# Every package, including transitive dependencies, is pinned to an exact
+# version so that rebuilding the image gives the same tools.
+
+# --- splat + MIPS disassembly stack ------------------------------------------
+splat64[mips]==0.50.1
+spimdisasm==1.42.4
+rabbitizer==1.16.2
+crunch64==0.6.2
+n64img==0.3.3
+pygfxd==1.0.5
+pypng==0.20220715.0
+# splat64's own exact pins
+colorama==0.4.6
+intervaltree==3.1.0
+sortedcontainers==2.4.0
+pylibyaml==0.1.0
+pyyaml==6.0.3
+tqdm==4.67.1
+
+# --- asm-differ (diff.py) ----------------------------------------------------
+watchdog==6.0.0
+levenshtein==0.27.5
+rapidfuzz==3.14.6
+cxxfilt==0.3.0
+
+# --- m2c ---------------------------------------------------------------------
+graphviz==0.20.3
+
+# --- general ELF / scripting helpers -----------------------------------------
+pyelftools==0.33

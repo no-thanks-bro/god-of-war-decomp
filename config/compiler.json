@@ -1,0 +1,487 @@
+{
+  "default": "ee-gcc2.95.3-136",
+  "by_ext": {
+    ".s": "selftest",
+    ".c": "ee-gcc2.95.3-136-c"
+  },
+  "profiles": {
+    "selftest": {
+      "tested": true,
+      "path": "",
+      "cppflags": "-undef -nostdinc -I include",
+      "cflags": "",
+      "asflags": "-EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -I include -I .",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "host",
+          "ext": ".i",
+          "cmd": [
+            "cpp",
+            "-x",
+            "assembler-with-cpp",
+            "{cppflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "host",
+          "ext": ".o",
+          "cmd": [
+            "mips-linux-gnu-as",
+            "{asflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        }
+      ]
+    },
+    "ee-gcc2.95.3-136": {
+      "tested": true,
+      "path": "ee-gcc2.95.3-136",
+      "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUG__=2 -D__cplusplus -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
+      "cflags": "-Os -G0 -fno-exceptions -fno-rtti -mvu0-use-vf0-vf31",
+      "asflags": "-O2 -mabi=eabi -G0",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "wibo",
+          "ext": ".ii",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.95.3/cpp.exe",
+            "-lang-c++",
+            "{cppflags}",
+            "{in}",
+            "{out}"
+          ]
+        },
+        {
+          "name": "cc1plus",
+          "run": "wibo",
+          "ext": ".s",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.95.3/cc1plus.exe",
+            "-quiet",
+            "{cflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "host",
+          "ext": ".o",
+          "cmd": [
+            "python3",
+            "tools/ps2as.py",
+            "{dir}/lib/gcc-lib/ee/2.95.3/Ps2EeAs.exe",
+            "{asflags}",
+            "-o",
+            "{out}",
+            "{in}"
+          ]
+        }
+      ]
+    },
+    "ee-gcc2.95.3-136-c": {
+      "tested": true,
+      "path": "ee-gcc2.95.3-136",
+      "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
+      "cflags": "-Os -G0 -mvu0-use-vf0-vf31",
+      "asflags": "-O2 -mabi=eabi -G0",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "wibo",
+          "ext": ".i",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.95.3/cpp.exe",
+            "-lang-c",
+            "{cppflags}",
+            "{in}",
+            "{out}"
+          ]
+        },
+        {
+          "name": "cc1",
+          "run": "wibo",
+          "ext": ".s",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.95.3/cc1.exe",
+            "-quiet",
+            "{cflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "host",
+          "ext": ".o",
+          "cmd": [
+            "python3",
+            "tools/ps2as.py",
+            "{dir}/lib/gcc-lib/ee/2.95.3/Ps2EeAs.exe",
+            "{asflags}",
+            "-o",
+            "{out}",
+            "{in}"
+          ]
+        }
+      ]
+    },
+    "ee-gcc2.95.3-114": {
+      "tested": true,
+      "path": "ee-gcc2.95.3-114",
+      "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUG__=2 -D__cplusplus -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
+      "cflags": "-Os -G0 -fno-exceptions -fno-rtti -mvu0-use-vf0-vf31",
+      "asflags": "-O2 -mabi=eabi -G0",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "wibo",
+          "ext": ".ii",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.95.3/cpp.exe",
+            "-lang-c++",
+            "{cppflags}",
+            "{in}",
+            "{out}"
+          ]
+        },
+        {
+          "name": "cc1plus",
+          "run": "wibo",
+          "ext": ".s",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.95.3/cc1plus.exe",
+            "-quiet",
+            "{cflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "host",
+          "ext": ".o",
+          "cmd": [
+            "python3",
+            "tools/ps2as.py",
+            "{dir}/lib/gcc-lib/ee/2.95.3/ps2eeas.exe",
+            "{asflags}",
+            "-o",
+            "{out}",
+            "{in}"
+          ]
+        }
+      ]
+    },
+    "ee-gcc2.95.2-273a": {
+      "tested": true,
+      "path": "ee-gcc2.95.2-273a",
+      "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUG__=2 -D__cplusplus -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
+      "cflags": "-Os -G0 -fno-exceptions -fno-rtti -mvu0-use-vf0-vf31",
+      "asflags": "-O2 -mabi=eabi -G0",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "wibo",
+          "ext": ".ii",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.95.2/cpp.exe",
+            "-lang-c++",
+            "{cppflags}",
+            "{in}",
+            "{out}"
+          ]
+        },
+        {
+          "name": "cc1plus",
+          "run": "wibo",
+          "ext": ".s",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.95.2/cc1plus.exe",
+            "-quiet",
+            "{cflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "host",
+          "ext": ".o",
+          "cmd": [
+            "python3",
+            "tools/ps2as.py",
+            "{dir}/lib/gcc-lib/ee/2.95.2/ps2eeas.exe",
+            "{asflags}",
+            "-o",
+            "{out}",
+            "{in}"
+          ]
+        }
+      ]
+    },
+    "ee-gcc2.9-990721": {
+      "tested": true,
+      "path": "ee-gcc2.9-990721",
+      "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUG__=2 -D__cplusplus -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
+      "cflags": "-Os -G0 -fno-exceptions -fno-rtti",
+      "asflags": "-EL -G0 -mcpu=5900 -mabi=eabi",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "host",
+          "ext": ".ii",
+          "stdout": true,
+          "cmd": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "cpp -x c -std=gnu2x \"$@\" | sed 's/^# 0 /# 1 /'",
+            "cpp",
+            "{cppflags}",
+            "{in}"
+          ]
+        },
+        {
+          "name": "cc1plus",
+          "run": "native",
+          "ext": ".s",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.9-ee-990721/cc1plus",
+            "-quiet",
+            "{cflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "native",
+          "ext": ".o",
+          "cmd": [
+            "{dir}/ee/bin/as",
+            "{asflags}",
+            "-o",
+            "{out}",
+            "{in}"
+          ]
+        }
+      ]
+    },
+    "ee-gcc2.9-991111": {
+      "tested": true,
+      "path": "ee-gcc2.9-991111",
+      "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUG__=2 -D__cplusplus -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
+      "cflags": "-Os -G0 -fno-exceptions -fno-rtti",
+      "asflags": "-EL -G0 -mcpu=5900 -mabi=eabi",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "host",
+          "ext": ".ii",
+          "stdout": true,
+          "cmd": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "cpp -x c -std=gnu2x \"$@\" | sed 's/^# 0 /# 1 /'",
+            "cpp",
+            "{cppflags}",
+            "{in}"
+          ]
+        },
+        {
+          "name": "cc1plus",
+          "run": "native",
+          "ext": ".s",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.9-ee-991111/cc1plus",
+            "-quiet",
+            "{cflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "native",
+          "ext": ".o",
+          "cmd": [
+            "{dir}/ee/bin/as",
+            "{asflags}",
+            "-o",
+            "{out}",
+            "{in}"
+          ]
+        }
+      ]
+    },
+    "ee-gcc2.9-991111-01": {
+      "tested": true,
+      "path": "ee-gcc2.9-991111-01",
+      "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUG__=2 -D__cplusplus -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
+      "cflags": "-Os -G0 -fno-exceptions -fno-rtti",
+      "asflags": "-EL -G0 -mcpu=5900 -mabi=eabi",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "host",
+          "ext": ".ii",
+          "stdout": true,
+          "cmd": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "cpp -x c -std=gnu2x \"$@\" | sed 's/^# 0 /# 1 /'",
+            "cpp",
+            "{cppflags}",
+            "{in}"
+          ]
+        },
+        {
+          "name": "cc1plus",
+          "run": "native",
+          "ext": ".s",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.9-ee-991111-01/cc1plus",
+            "-quiet",
+            "{cflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "native",
+          "ext": ".o",
+          "cmd": [
+            "{dir}/ee/bin/as",
+            "{asflags}",
+            "-o",
+            "{out}",
+            "{in}"
+          ]
+        }
+      ]
+    },
+    "ee-gcc2.9-991111a": {
+      "tested": true,
+      "path": "ee-gcc2.9-991111a",
+      "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUG__=2 -D__cplusplus -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
+      "cflags": "-Os -G0 -fno-exceptions -fno-rtti",
+      "asflags": "-EL -G0 -mcpu=5900 -mabi=eabi",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "host",
+          "ext": ".ii",
+          "stdout": true,
+          "cmd": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "cpp -x c -std=gnu2x \"$@\" | sed 's/^# 0 /# 1 /'",
+            "cpp",
+            "{cppflags}",
+            "{in}"
+          ]
+        },
+        {
+          "name": "cc1plus",
+          "run": "native",
+          "ext": ".s",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.9-ee-991111-01/cc1plus",
+            "-quiet",
+            "{cflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "native",
+          "ext": ".o",
+          "cmd": [
+            "{dir}/ee/bin/as",
+            "{asflags}",
+            "-o",
+            "{out}",
+            "{in}"
+          ]
+        }
+      ]
+    },
+    "ee-gcc2.96": {
+      "tested": false,
+      "path": "ee-gcc2.96",
+      "cppflags": "-undef -nostdinc -I include -D__GNUC__=2 -D__GNUG__=2 -D__cplusplus -D__GNUC_MINOR__=95 -Dmips -DR5900 -D__mips__ -D__R5900__ -D__mips=3 -D__mips64 -D__mips_eabi -D__OPTIMIZE__ -D__LANGUAGE_C -D__SIZE_TYPE__=unsigned -D__PTRDIFF_TYPE__=int",
+      "cflags": "-Os -G0 -fno-exceptions -fno-rtti",
+      "asflags": "-EL -G0 -mcpu=5900 -mabi=eabi",
+      "steps": [
+        {
+          "name": "cpp",
+          "run": "host",
+          "ext": ".ii",
+          "stdout": true,
+          "cmd": [
+            "bash",
+            "-o",
+            "pipefail",
+            "-c",
+            "cpp -x c -std=gnu2x \"$@\" | sed 's/^# 0 /# 1 /'",
+            "cpp",
+            "{cppflags}",
+            "{in}"
+          ]
+        },
+        {
+          "name": "cc1plus",
+          "run": "native",
+          "ext": ".s",
+          "cmd": [
+            "{dir}/lib/gcc-lib/ee/2.96-ee-001003-1/cc1plus",
+            "-quiet",
+            "{cflags}",
+            "{in}",
+            "-o",
+            "{out}"
+          ]
+        },
+        {
+          "name": "as",
+          "run": "native",
+          "ext": ".o",
+          "cmd": [
+            "{dir}/ee/bin/as",
+            "{asflags}",
+            "-o",
+            "{out}",
+            "{in}"
+          ]
+        }
+      ]
+    }
+  },
+  "units": {}
+}

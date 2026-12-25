@@ -1,0 +1,38 @@
+# The game: never committed (disc image, files taken from it, anything generated from them)
+/iso/
+/disc/
+*.iso
+*.ISO
+*.pak
+*.PAK
+*.WAD
+SCUS_*
+/asm/
+/assets/
+/build/
+.ninja_log
+.ninja_deps
+/build.ninja
+/.ninja_log
+/.ninja_deps
+expected/
+
+# Local tools: fetched, never committed
+/tools/compilers/
+.venv/
+__pycache__/
+*.pyc
+
+# Further working copies and scratch space
+/.lanes/
+/scratch/
+scratch_*/
+*.log
+.claude/settings.local.json
+.claude/worktrees/
+Thumbs.db
+.ninja_log
+
+# Notes of this PC
+/local/
+/CLAUDE.local.md
