@@ -15,7 +15,7 @@ smallest functions with one or two vector operations; the form is an inline func
 (`lui v0; qmtc2 v0`), the zero vector, dot product, matrix product. Strict (`CLAUDE.md` §4): each helper holds only instructions the compiler never makes, is seen unchanged in many
 places, and is refuted by a second agent before it is accepted; loads, stores and moves stay C++. Done when 20 functions of different parts of the game match with the same small set of helpers.
 
-**Part F3: compiler, last questions.** The eight samples that differ (0x13f4e0, 0x159a10, 0x122ab0, ...): source or flag? Vary `-fno-exceptions`, `-fno-gcse`, `-fno-strict-aliasing`, `-fno-schedule-*`; the order of
+**Part F3: compiler, last questions.** The eight samples that differ (0x13f4e0, 0x159a10, 0x122ab0, ...): source or flag? A copy of the compiler with SN's late-load and constant-width rules off was tried: the same 23 match, so it is no explanation. Vary `-fno-exceptions`, `-fno-gcse`, `-fno-strict-aliasing`, `-fno-schedule-*`; the order of
 two independent instructions. `li v0,N; jr ra; nop` at 21 places. One compilation has one set of flags: a difference between two parts of the game cannot be a flag, unless the one-file finding is wrong; say so if you find one.
 The pass `gcse` runs at `-Os` in its simple form: find out in which order it keeps values and, if it explains stack places, write a tool that prints it. Write at least 40 more samples from all parts of the game. Output: `config/compiler.json`, `docs/compiler.md` with the numbers.
 
