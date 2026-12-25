@@ -18,7 +18,7 @@ compiles to a byte-identical copy of the game's program. Work in progress.
 
 This repository contains no game data. To build it you need your own copy of the game:
 [docs/building.md](docs/building.md). Until a function is written in C++, the build takes it from your copy, so
-that the program already comes out byte for byte.
+the program already comes out byte for byte.
 
 ## How it is made
 
