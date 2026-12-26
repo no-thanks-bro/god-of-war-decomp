@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-WARN, STOP = 150000, 200000
+WARN, STOP = 240000, 300000
 WORK = re.compile(r"tools/(try|permute|variants|sisters|card|funcasm|similar|classes|lreg|gcse|loops|refs)\.py")
 SLEEP = re.compile(r"(?<![\w./-])sleep\s+(\d+(?:\.\d+)?)([smh]?)")
 

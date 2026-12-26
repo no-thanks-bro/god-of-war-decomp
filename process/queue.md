@@ -43,7 +43,12 @@ Each writes down what its kind has in common (`process/leads/<kind>.md`). Then c
 
 ## Phase 2: mass work
 
-Written by the main session from `tools/similar.py --clusters` and `tools/units.py --list`, in parts of 8 to 12 KB, owners of shared types first. The 17 functions of more than 1,000 instructions
+**First of all: groups of near-copies** (`tools/similar.py --clusters`: 290 groups hold 1,312 functions; 164 KB, 12% of the game, follow once one member of each is done). One agent takes several groups, 20 to 30 KB together, the largest gain first:
+0x1107c0 (14 members, 1,660 bytes each), 0x24dc98 (45, 472), 0x254f60 (28, 640), 0x14d080 (12, 760), 0x1df140 (13, 504), 0x230ee8 (8, 748), 0x23a000 (5, 896), 0x1244b8 (5, 852), 0x2578c8 (4, 1,040), 0x181d28 (12, 268), 0x11dbd0 (6, 532), 0x225ad8 (35, 112).
+Groups full of vector code wait for part F2.
+
+
+Written by the main session from `tools/similar.py --clusters` and `tools/units.py --list`, in parts of 20 to 30 KB, owners of shared types first. The 17 functions of more than 1,000 instructions
 (largest 0x111760) are parts of their own, begun early.
 
 ## Phase 3: one file

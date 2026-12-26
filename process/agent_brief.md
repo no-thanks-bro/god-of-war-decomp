@@ -87,7 +87,7 @@ You think that the original programmers wrote a piece in assembly? Do not add it
 
 ## When to stop
 
-Every call reads your whole session again. At **150,000 tokens** you are told to finish; at 200,000 no comparison runs any more. Also stop
+Every call reads your whole session again. At **240,000 tokens** you are told to finish; at 300,000 no comparison runs any more. Until then go on to the next function of your part: you know the piece now, a fresh agent would have to read it all again. Also stop
 after 25 calls without a landing-worthy result: land what matches, park or save the rest, and end. What fills a session: whole files by `cat`, `sed` or `grep` without `head`. Print what you need.
 
 ## Report: at most 80 words, then two lines

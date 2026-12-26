@@ -31,9 +31,9 @@ foundation, studies, large functions and functions that stalled; always `model: 
   Exception: one cut off by a limit or an error is woken with `SendMessage`.
 - On a report: read its `RESULT:` and `MAIN:` lines, tick the part, launch the next in the same turn.
   **A lane never waits for the main session.** Keep two parts per lane written in advance.
-- No plan display per agent, no message to the user per agent.
+- No plan display per agent, no message to the user per agent, no queue commit per agent: the main session's own calls cost too.
 - Queue and state edits go in one commit about every hour: `tools/land.sh --main "<what>" process STATE.md`.
-- `.claude/hooks/agent_guard.py` tells an agent to finish at 150,000 tokens and refuses comparisons at 200,000. If agents often end there
+- `.claude/hooks/agent_guard.py` tells an agent to finish at 240,000 tokens and refuses comparisons at 300,000. Stopping earlier costs more than it saves: the next agent reads the same piece again. If agents often end there
   with unfinished files, the parts are too large: cut them, do not raise the limit.
 
 ## 3. How many lanes: by the stage
@@ -52,13 +52,17 @@ in it (`docker stats --no-stream`) start with 6 to 8 lanes and add the rest when
 ## 4. Choosing work
 
 1. **Order**: the one-file build, the vector helpers and the compiler first, then pieces, classes and names, shared headers, one pilot per kind of piece, then mass work.
-2. **Parts of 8 to 12 KB** (small pieces whole; a large one is cut at function borders). Owners of shared types first.
+2. **Parts of 20 to 30 KB**: whole pieces, several small ones of one family, or a large one cut at function borders. Owners of shared types first. One agent keeps a class until it is
+   complete; do not cut a piece into slices for agents that all have to read the same class. The launch names more work than fits, in order.
+   **Headers before the part that needs them**: a part whose classes have no header yet is not handed out; the headers of a whole family are one part.
+   Order inside a part: what is most similar to something finished times its size (`tools/similar.py --order`), not the smallest first: large functions are in the mix from the start.
 3. **Shared headers**: each has one owner at a time (named in the launch); the others ask for a change through `process/leads/<header>.md` or add
    only at the end of it. A type, `enum` or global is declared in one header only. This is where most refused landings come from.
 4. **Return types and base classes first**: a wrong return type or a missing small getter in a shared header holds up functions in many files.
    After a landing that changes such a thing, all parked drafts are compiled again (part F7's script).
 5. **Near-copies without an agent**: after every landing the script of part F7 writes, compiles and lands the exact copies of the new functions.
-   What it cannot do is grouped by `tools/similar.py --clusters`; one agent takes one group.
+   What it cannot do is grouped by `tools/similar.py --clusters`; one agent takes one group. **Groups with a finished member are the cheapest work there is and go out first.**
+   If the script brings little for its load, run it only at checkpoints.
 6. **Hard functions**: large ones that others depend on early, by `decomp-wall`; isolated misses of registers late. At most 15 forms or two excluded
    causes per agent, then a fresh agent: a new reader often finds in minutes what the last one did not see. The best score so far says little about
    how hard a parked function is. Every parked function is tried again after big header work.
@@ -71,7 +75,8 @@ in it (`docker stats --no-stream`) start with 6 to 8 lanes and add the rest when
 3. Read three landed functions at random, as a reviewer: is it code a person would write? Are names there?
    `tools/check_rules.py --list` for the `FAKE` and `GUESS` places. Send back what is not honest.
    Every new assembly helper since the last checkpoint: do the four conditions of `CLAUDE.md` §4 hold? If not, it goes out again and its functions count as not done.
-4. Measure: `python process/tools/agent_cost.py <folder with this chat's agent transcripts>`. Change one thing if cost per KB got worse, landings are
+4. Measure: `python process/tools/agent_cost.py <folder with this chat's agent transcripts>`. Wanted in mass work: 12 KB or more landed per agent, 15 KB per lane and hour, less than a tenth of an agent's usage before its first comparison. Below that change the parts at this checkpoint, not later.
+   A new way of working is tried on two lanes first and stays only if it measures better. Change one thing also if cost per KB got worse, landings are
    refused more than one time in five, or a tool fails often. Ask the last lanes which tool they missed.
 5. Prune: `process/idioms/` (merge duplicates), `STATE.md` under 150 lines. Refill the queue, land, report to the user.
 6. A new chat when this one's context nears 200,000 tokens, at a moment when little is running, not before.

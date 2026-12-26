@@ -27,8 +27,8 @@ repeats 5,685 functions, 1,472,292 bytes). The whole program is rebuilt byte for
 
 - **One file, many pieces.** While the work runs, each piece is compiled alone and its functions go to their place, so lanes do not wait for each other. At every checkpoint all pieces are
   also compiled as one file, as the original was; a function that matches alone but not there is reported and repaired. At the end only that one file is built.
-- Every distinct game function counts once. Every lane lands its own work. Parts of 8 to 12 KB.
-- Agents stop at 150,000 to 200,000 tokens of context; `.claude/hooks/agent_guard.py` enforces it and refuses waiting loops.
+- Every distinct game function counts once. Every lane lands its own work. Parts of 20 to 30 KB, groups of near-copies first, headers before the parts that need them (`process/playbook.md` §4).
+- Agents stop at 240,000 to 300,000 tokens of context; `.claude/hooks/agent_guard.py` enforces it and refuses waiting loops.
 
 ## Approvals by the user
 
